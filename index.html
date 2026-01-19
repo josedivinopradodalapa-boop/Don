@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="background:#000;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;">
+<div id="u">
+    <input type="password" id="p" placeholder="Chave de Acesso">
+    <button onclick="l()">ENTRAR</button>
+</div>
+<script>
+async function l(){
+    const s=document.getElementById('p').value;
+    const r=await fetch("dados1.m");
+    const c=await r.text();
+    const d=c.match(/"([^"]+)"/)[1];
+    try {
+        // A mágica acontece aqui: a senha decodifica a carga
+        const p=atob(d).replace(s,''); 
+        document.open();document.write(p);document.close();
+    } catch(e){alert("Chave Inválida");}
+}
+</script></body></html>
